@@ -1,0 +1,167 @@
+.home {
+  min-height: 100vh;
+  display: flex;
+  color: var(--text-black-900);
+  align-items: center;
+}
+
+.home .home-info {
+  flex: 0 0 60%;
+  max-width: 60%;
+}
+
+.home .home-img {
+  flex: 0 0 40%;
+  max-width: 40%;
+  text-align: center;
+  position: relative;
+}
+
+.home .home-img img {
+  height: 400px;
+  border-radius: 5px;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.home-img::after,
+.home-img::before {
+  content: '';
+  position: absolute;
+  height: 80px;
+  width: 80px;
+  border: 10px solid var(--text-black-900);
+}
+
+.home-img::after {
+  border-top: none;
+  border-left: none;
+  right: 20px;
+  bottom: -40px;
+}
+
+.home-img::before {
+  border-bottom: none;
+  border-right: none;
+  left: 20px;
+  top: -40px;
+}
+
+@media (max-width: 991px) {
+  .home {
+    flex-direction: column;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .home .home-info,
+  .home .home-img {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .home .home-img img {
+    height: auto;
+    max-height: 300px;
+  }
+}
+
+h3.hello {
+  font-size: 28px;
+  margin: 15px 0;
+}
+
+h3.hello span {
+  font-family: 'Clicker Script';
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-black-900);
+}
+
+h3.my-profession {
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.typing {
+  color: var(--text-black-900);
+}
+
+.home-info p {
+  margin-bottom: 70px;
+  font-size: 20px;
+  color: var(--text-black-700);
+}
+
+.home .home-img {
+  flex: 0 0 40%;
+  max-width: 40%;
+  text-align: center;
+  position: relative;
+}
+
+.home-img::after {
+  content: '';
+  position: absolute;
+  height: 80px;
+  width: 80px;
+  border-bottom: 10px solid var(--text-black-900);
+  border-right: 10px solid var(--text-black-900);
+  right: 20px;
+  bottom: -40px;
+}
+
+.home-img::before {
+  content: '';
+  position: absolute;
+  height: 80px;
+  width: 80px;
+  border-top: 10px solid var(--text-black-900);
+  border-left: 10px solid var(--text-black-900);
+  left: 20px;
+  top: -40px;
+}
+
+.home .home-img img {
+  height: 400px;
+  border-radius: 5px;
+}
+
+/* Socials container */
+.socials {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Social button style */
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  background: #f7f7f7;
+  color: var(--text-black-900);
+  text-decoration: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.social-link i {
+  font-size: 18px;
+}
+
+/* Hover effect */
+.social-link:hover {
+  transform: translateY(-3px);
+  background: var(--text-black-900);
+  color: white;
+}
+
+@media (max-width: 576px) {
+  .social-link span {
+    display: none;
+  }
+}

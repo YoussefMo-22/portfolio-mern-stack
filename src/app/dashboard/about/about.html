@@ -1,0 +1,91 @@
+<div class="dashboard shadow-dark">
+    <h2>About Dashboard</h2>
+
+    <!-- Status Messages -->
+    <div *ngIf="statusMessage" class="status" [ngClass]="statusType">
+        {{ statusMessage }}
+    </div>
+
+    <!-- Preview -->
+    <div *ngIf="aboutData" class="preview">
+        <h3>Bio</h3>
+        <p>{{ aboutData.bio }}</p>
+
+        <h3>Highlights</h3>
+        <ul>
+            <li *ngFor="let h of aboutData.highlights">{{ h }}</li>
+        </ul>
+
+        <h3>Experience</h3>
+        <div *ngFor="let exp of aboutData.experience">
+            <strong>{{ exp.title }}</strong> - {{ exp.company }} <br />
+            <small>{{ exp.from }} - {{ exp.to }}</small>
+            <p>{{ exp.description }}</p>
+        </div>
+
+        <h3>Education</h3>
+        <div *ngFor="let edu of aboutData.education">
+            <strong>{{ edu.degree }}</strong> - {{ edu.institution }} <br />
+            <small>{{ edu.from }} - {{ edu.to }}</small>
+        </div>
+    </div>
+
+    <!-- Edit Button -->
+    <button class="btn primary" (click)="openEditModal()">✏️ Edit</button>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal shadow-dark scrollable">
+        <h2>Edit About Section</h2>
+
+        <form [formGroup]="aboutForm" (ngSubmit)="onSubmit()">
+            <!-- Bio -->
+            <label>Bio</label>
+            <textarea formControlName="bio"></textarea>
+
+            <!-- Highlights -->
+            <div formArrayName="highlights" class="highlights-form">
+                <h3>Highlights</h3>
+                <div *ngFor="let h of highlights.controls; let i = index" class="form-row">
+                    <input type="text" [formControlName]="i" placeholder="Highlight" />
+                    <button type="button" class="btn small" (click)="removeHighlight(i)">🗑 Remove</button>
+                </div>
+                <button type="button" class="btn success" (click)="addHighlight()">➕ Add Highlight</button>
+            </div>
+
+            <!-- Experience -->
+            <div formArrayName="experience" class="exp-form">
+                <h3>Experience</h3>
+                <div *ngFor="let exp of experience.controls; let i = index" [formGroupName]="i" class="form-row">
+                    <input type="text" formControlName="title" placeholder="Title" />
+                    <input type="text" formControlName="company" placeholder="Company" />
+                    <input type="text" formControlName="from" placeholder="From" />
+                    <input type="text" formControlName="to" placeholder="To" />
+                    <textarea formControlName="description" placeholder="Description"></textarea>
+                    <button type="button" class="btn small" (click)="removeExperience(i)">🗑 Remove</button>
+                </div>
+                <button type="button" class="btn success" (click)="addExperience()">➕ Add Experience</button>
+            </div>
+
+            <!-- Education -->
+            <div formArrayName="education" class="edu-form">
+                <h3>Education</h3>
+                <div *ngFor="let edu of education.controls; let i = index" [formGroupName]="i" class="form-row">
+                    <input type="text" formControlName="degree" placeholder="Degree" />
+                    <input type="text" formControlName="institution" placeholder="Institution" />
+                    <input type="text" formControlName="from" placeholder="From" />
+                    <input type="text" formControlName="to" placeholder="To" />
+                    <button type="button" class="btn small" (click)="removeEducation(i)">🗑 Remove</button>
+                </div>
+                <button type="button" class="btn success" (click)="addEducation()">➕ Add Education</button>
+            </div>
+
+            <!-- Actions -->
+            <div class="modal-actions">
+                <button type="submit" class="btn save">💾 Save</button>
+                <button type="button" class="btn cancel" (click)="closeEditModal()">❌ Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>

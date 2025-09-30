@@ -1,0 +1,92 @@
+<div class="dashboard shadow-dark">
+  <h2>Home Dashboard</h2>
+
+  <!-- Status Messages -->
+  <div *ngIf="statusMessage" class="status" [ngClass]="statusType">
+    {{ statusMessage }}
+  </div>
+
+  <!-- Preview -->
+  <div *ngIf="homeData" class="preview">
+    <h3>{{ homeData.heroTitle }}</h3>
+    <h4>{{ homeData.heroSubtitle }}</h4>
+    <p>{{ homeData.intro }}</p>
+
+    <img
+      *ngIf="homeData.heroImage"
+      [src]="'http://localhost:3000' + homeData.heroImage"
+      alt="Hero"
+      class="hero-img"
+      crossorigin="anonymous"
+    />
+    <br />
+
+    <!-- Socials -->
+    <div class="socials" *ngIf="homeData.socials?.length">
+      <a *ngFor="let s of homeData.socials" [href]="s.url" target="_blank"> 🌐 {{ s.name }} </a>
+    </div>
+
+    <br />
+    <div class="resume-btn mt-3" *ngIf="homeData?.resumeUrl">
+      <a
+        [href]="'http://localhost:3000' + homeData.resumeUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+      >
+        📄 View Resume
+      </a>
+    </div>
+  </div>
+
+  <!-- Edit Button -->
+  <button class="btn" (click)="openEditModal()">✏️ Edit</button>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal shadow-dark">
+    <h2>Edit Home Section</h2>
+
+    <form [formGroup]="homeForm" (ngSubmit)="onSubmit()">
+      <!-- Hero Section -->
+      <label>Hero Title</label>
+      <input type="text" formControlName="heroTitle" />
+
+      <label>Hero Subtitle</label>
+      <input type="text" formControlName="heroSubtitle" />
+
+      <label>Intro</label>
+      <textarea formControlName="intro"></textarea>
+
+      <!-- Socials -->
+      <div formArrayName="socials" class="socials-form">
+        <h3>Social Links</h3>
+        <div
+          *ngFor="let social of socials.controls; let i = index"
+          [formGroupName]="i"
+          class="social-item"
+        >
+          <input type="text" formControlName="name" placeholder="Platform" />
+          <input type="url" formControlName="url" placeholder="URL" />
+          <button type="button" class="btn small danger" (click)="removeSocial(i)">🗑</button>
+        </div>
+        <button type="button" class="btn small" (click)="addSocial()">➕ Add Social</button>
+      </div>
+
+      <!-- File Uploads -->
+      <label>Hero Image</label>
+      <input type="file" (change)="onFileChange($event, 'heroImage')" />
+
+      <label>Resume (PDF)</label>
+      <input type="file" (change)="onFileChange($event, 'resume')" />
+      <div *ngIf="resumeFileName" class="file-preview">📄 Selected: {{ resumeFileName }}</div>
+
+      <!-- Actions -->
+      <div class="modal-actions">
+        <button type="submit" class="btn save">💾 Save</button>
+        <button type="button" class="btn cancel" (click)="closeEditModal()">❌ Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

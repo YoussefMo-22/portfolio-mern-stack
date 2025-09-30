@@ -1,0 +1,93 @@
+<div class="dashboard shadow-dark">
+  <div class="dashboard-header">
+    <h2>Skills Dashboard</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+      <button class="filter-btn" [class.active]="filter==='All'" (click)="setFilter('All')">All</button>
+      <button class="filter-btn" [class.active]="filter==='Frontend'" (click)="setFilter('Frontend')">Frontend</button>
+      <button class="filter-btn" [class.active]="filter==='Backend'" (click)="setFilter('Backend')">Backend</button>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div *ngIf="statusMessage" class="status" [ngClass]="statusType">
+    {{ statusMessage }}
+  </div>
+
+  <!-- Skills Grid -->
+  <div class="skills-grid">
+    <div *ngFor="let skill of filteredSkills()" class="skill-card shadow-dark">
+      <div class="skill-header">
+        <h4>{{ skill.name }}</h4>
+      </div>
+
+      <!-- Category Tag -->
+      <span class="tag" [ngClass]="skill.category.toLowerCase()">
+        {{ skill.category }}
+      </span>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div class="progress" [style.width.%]="skill.level"></div>
+        </div>
+        <small>{{ skill.level }}%</small>
+      </div>
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn small" (click)="openEditModal(skill)">✏️ Edit</button>
+        <button class="btn small danger" (click)="openDeleteModal(skill._id!)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Button -->
+  <button class="btn add" (click)="openAddModal()">➕ Add Skill</button>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal shadow-dark">
+    <h3>{{ editingSkill ? '✏️ Edit Skill' : '➕ Add Skill' }}</h3>
+    <form [formGroup]="skillForm" (ngSubmit)="saveSkill()">
+  <div class="modal-content">
+    <label>Skill Name</label>
+    <input type="text" formControlName="name" />
+    <small class="error" *ngIf="skillForm.controls['name'].touched && skillForm.controls['name'].invalid">
+      Name is required (min 2 chars)
+    </small>
+
+    <label>Level (%)</label>
+    <input type="number" formControlName="level" min="0" max="100" />
+    <small class="error" *ngIf="skillForm.controls['level'].touched && skillForm.controls['level'].invalid">
+      Must be between 0 and 100
+    </small>
+
+    <label>Category</label>
+    <select formControlName="category">
+      <option value="Frontend">Frontend</option>
+      <option value="Backend">Backend</option>
+    </select>
+  </div>
+
+  <div class="modal-actions">
+    <button type="submit" class="btn save" [disabled]="skillForm.invalid || loading">
+      💾 {{ editingSkill ? 'Update' : 'Save' }}
+    </button>
+    <button type="button" class="btn cancel" (click)="closeModal()">❌ Cancel</button>
+  </div>
+</form>
+
+  </div>
+</div>
+<div *ngIf="confirmDeleteModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>⚠ Confirm Delete</h3>
+    <p>Are you sure you want to delete this skill?</p>
+    <div class="actions">
+      <button class="btn danger"(click)="confirmDelete()">Yes, Delete</button>
+      <button class="btn" (click)="closeDeleteModal()">Cancel</button>
+    </div>
+  </div>
+</div>

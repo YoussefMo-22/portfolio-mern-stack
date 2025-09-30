@@ -1,0 +1,49 @@
+<!--      Main Container       -->
+<div class="mainContainer">
+  <!--    Aside Bar      -->
+  <div class="aside" [class.open]="asideOpen">
+    <!-- Logo -->
+    <div class="logo">
+      <a routerLink="/"><span>YM</span></a>
+    </div>
+
+    <!-- Toggle Button -->
+    <div class="nav-toggler" (click)="toggleAside()" [class.open]="asideOpen">
+      <span></span>
+    </div>
+
+    <!-- Navigation -->
+    <ul class="nav">
+      <li>
+        <a routerLink="/dashboard/home" routerLinkActive="active" (click)="closeAsideOnMobile()">
+          <i class="fa fa-home"></i> <span>Home</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/about" routerLinkActive="active" (click)="closeAsideOnMobile()">
+          <i class="fa fa-user"></i> <span>About</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/skills" routerLinkActive="active" (click)="closeAsideOnMobile()">
+          <i class="fa fa-list"></i> <span>Skills</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/projects" routerLinkActive="active" (click)="closeAsideOnMobile()">
+          <i class="fa fa-briefcase"></i> <span>Projects</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/contact" routerLinkActive="active" (click)="closeAsideOnMobile()">
+          <i class="fa fa-comments"></i> <span>Contacts</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!--    Main Content     -->
+<div class="main-content" [class.shrink]="asideOpen && !isMobile">
+  <router-outlet></router-outlet>
+</div>

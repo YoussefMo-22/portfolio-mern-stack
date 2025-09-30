@@ -1,0 +1,76 @@
+<div class="dashboard-container">
+  <div class="header">
+    <h2>Projects Dashboard</h2>
+    <button class="add-btn" (click)="openModal()">+ Add Project</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading projects...</div>
+
+  <div *ngIf="statusMessage" class="status-msg">{{ statusMessage }}</div>
+
+  <div class="projects-grid">
+    <div class="project-card" *ngFor="let p of projects">
+      <img [src]="p.image ? 'http://localhost:3000' + p.image : 'assets/default-project.png'" alt="{{p.title}}" />
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.description }}</p>
+
+      <div class="tech-tags">
+        <span class="tech-tag" *ngFor="let tech of p.technologies">{{ tech }}</span>
+      </div>
+
+      <div class="links">
+        <a *ngIf="p.repoUrl" [href]="getValidUrl(p.repoUrl)" target="_blank">Repo</a>
+        <a *ngIf="p.liveUrl" [href]="getValidUrl(p.liveUrl)" target="_blank">Live</a>
+      </div>
+
+      <div class="actions"> 
+        <button (click)="openModal(p)">Edit</button>
+        <button (click)="confirmDelete(p)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h2>{{ editingProject ? 'Edit Project' : 'Add Project' }}</h2>
+      <form [formGroup]="projectForm" (ngSubmit)="submitForm()" class="modal-form">
+        <input formControlName="title" placeholder="Project Title" />
+        <textarea formControlName="description" placeholder="Description"></textarea>
+
+        <!-- Technologies -->
+        <div class="tech-input">
+          <input #techInput placeholder="Add technology" />
+          <button type="button" class="add-btn" (click)="addTechnology(techInput.value); techInput.value=''">Add</button>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag" *ngFor="let tech of technologies.controls; let i=index">
+            {{ tech.value }}
+            <span class="remove-tech" (click)="removeTechnology(i)">×</span>
+          </span>
+        </div>
+
+        <input formControlName="repoUrl" placeholder="Repository URL" />
+        <input formControlName="liveUrl" placeholder="Live URL" />
+
+        <input type="file" (change)="onFileChange($event)" />
+
+        <div class="modal-actions">
+          <button type="submit">{{ editingProject ? 'Update' : 'Add' }}</button>
+          <button type="button" (click)="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation -->
+  <div class="modal-backdrop" *ngIf="deleteConfirmModal">
+    <div class="modal">
+      <h3>Are you sure you want to delete "{{ projectToDelete?.title }}"?</h3>
+      <div class="modal-actions">
+        <button (click)="deleteProject()">Yes, Delete</button>
+        <button (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

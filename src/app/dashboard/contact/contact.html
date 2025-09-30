@@ -1,0 +1,35 @@
+<section class="contact-dashboard section">
+  <div class="container">
+    <h2 class="dashboard-title">Messages Dashboard</h2>
+
+    <div *ngIf="isLoading" class="loading">Loading messages...</div>
+    <div *ngIf="statusMessage" class="status" [ngClass]="statusType">{{ statusMessage }}</div>
+
+    <div class="messages-grid">
+      <div *ngFor="let msg of messages" class="message-card">
+        <div class="message-header">
+          <h4>{{ msg.name }} - {{ msg.email }}</h4>
+        </div>
+        <div class="message-subject">
+          <strong>Subject:</strong> {{ msg.subject }}
+        </div>
+        <p class="message-body">{{ msg.message }}</p>
+        <div class="message-actions">
+          <button (click)="confirmDelete(msg)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" *ngIf="showDeleteModal">
+    <div class="modal shadow-dark">
+      <h3>Are you sure you want to delete this message?</h3>
+      <p><strong>{{ messageToDelete?.subject }}</strong> by {{ messageToDelete?.name }}</p>
+      <div class="modal-actions">
+        <button class="btn danger" (click)="deleteMessage()">Yes, Delete</button>
+        <button class="btn cancel" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</section>

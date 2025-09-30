@@ -1,0 +1,61 @@
+<section class="about section" id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>About Me</h2>
+    </div>
+
+    <!-- Loading & Error -->
+    <div *ngIf="loading" class="status">Loading...</div>
+    <div *ngIf="error" class="status error">{{ error }}</div>
+
+    <div *ngIf="aboutData" class="about-grid">
+      <div class="about-left">
+        <div class="profile-card">
+          <p>{{ aboutData.bio }}</p>
+        </div>
+
+        <div class="highlights">
+          <h4>Highlights</h4>
+          <div class="highlight-list">
+            <span *ngFor="let highlight of aboutData.highlights" class="badge">
+              {{ highlight }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <!-- Education -->
+        <div class="timeline-section">
+          <h3>Education</h3>
+          <div class="timeline">
+            <div class="timeline-item" *ngFor="let edu of aboutData.education">
+              <div class="circle-dot"></div>
+              <div class="timeline-content">
+                <h4>{{ edu.degree }}</h4>
+                <p>{{ edu.institution }}</p>
+                <span>{{ edu.from }} - {{ edu.to }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="timeline-section">
+          <h3>Experience</h3>
+          <div class="timeline">
+            <div class="timeline-item" *ngFor="let exp of aboutData.experience">
+              <div class="circle-dot"></div>
+              <div class="timeline-content">
+                <h4>{{ exp.title }} - {{ exp.company }}</h4>
+                <p>{{ exp.description }}</p>
+                <span>{{ exp.from }} - {{ exp.to }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

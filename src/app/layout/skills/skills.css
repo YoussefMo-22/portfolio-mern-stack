@@ -1,0 +1,100 @@
+.skills .skills-content {
+  margin-bottom: 40px;
+}
+
+.skills-category {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 25px 0 20px;
+  color: var(--text-black-900);
+  text-transform: capitalize;
+  border-left: 4px solid var(--text-black-900, --text-black-700);
+  padding-left: 12px;
+}
+
+/* Grid Layout */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+/* Skill Card */
+.skill-item {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  border-radius: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.skill-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Skill Header */
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-title i,
+.skill-title img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.skill-name {
+  font-weight: 600;
+  color: var(--text-black-900);
+  font-size: 16px;
+}
+
+.skill-level {
+  font-size: 14px;
+  color: var(--text-black-700);
+  font-weight: 500;
+}
+
+/* Progress Bar */
+.skill-bar {
+  margin-top: 12px;
+  height: 8px;
+  background: var(--bg-black-50, #e5e7eb);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--text-black-900), var(--text-black-700));
+  transition: width 1s ease-in-out;
+  border-radius: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-category {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-category {
+    font-size: 18px;
+  }
+}

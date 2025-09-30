@@ -1,0 +1,32 @@
+<section class="skills section" id="skills">
+  <div class="container">
+    <div class="row">
+      <div class="section-title padd-15">
+        <h2>My Skills</h2>
+      </div>
+    </div>
+
+    <div *ngIf="loading">Loading skills...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div class="row" *ngIf="!loading && !error">
+      <div class="skills-content padd-15" *ngFor="let category of getCategories()">
+        <h3 class="skills-category">{{ category }}</h3>
+
+        <div class="skills-grid">
+          <div class="skill-item" *ngFor="let skill of getSkillsByCategory(category)">
+            <div class="skill-header">
+              <div class="skill-title">
+                <span class="skill-name">{{ skill.name }}</span>
+              </div>
+              <span class="skill-level">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" [style.width.%]="skill.level"></div>
+            </div>
+          </div>
+        </div>
+      </div> 
+    </div>
+  </div>
+</section>

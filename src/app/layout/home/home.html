@@ -1,0 +1,61 @@
+<!-- Main Content -->
+<div class="main-content" *ngIf="!isLoading && homeData; else loadingOrError">
+  <!-- Home Section -->
+  <section class="home active section" id="home">
+    <div class="container">
+      <div class="row">
+        <div class="home-info padd-15">
+          <h3 class="hello">
+            {{ homeData.heroTitle }}
+          </h3>
+
+          <h3 class="my-profession">
+            {{ homeData.heroSubtitle }}
+          </h3>
+
+          <p>{{ homeData.intro }}</p>
+
+          <!-- Social Links -->
+          <div class="socials">
+            <a *ngFor="let social of homeData?.socials" [href]="social.url" target="_blank" rel="noopener noreferrer"
+              class="social-link">
+              <i class="fab" [ngClass]="{
+        'fa-linkedin': social.name.toLowerCase().includes('linkedin'),
+        'fa-github': social.name.toLowerCase().includes('github'),
+        'fa-twitter': social.name.toLowerCase().includes('twitter'),
+        'fa-facebook': social.name.toLowerCase().includes('facebook'),
+        'fa-instagram': social.name.toLowerCase().includes('instagram'),
+        'fa-globe': true
+      }"></i>
+              <span> {{ social.name }}</span>
+            </a>
+          </div>
+
+
+          <!-- Resume Button -->
+          <div class="resume-btn mt-3" *ngIf="homeData?.resumeUrl">
+            <a [href]="'http://localhost:3000' + homeData.resumeUrl" target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary">
+              📄 View Resume
+            </a>
+          </div>
+        </div>
+
+        <div class="home-img padd-15">
+          <!-- Hero Image -->
+          <img *ngIf="homeData.heroImage" [src]="'http://localhost:3000' + homeData.heroImage" alt="Hero"
+            class="hero-img" crossorigin="anonymous" />
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Loading / Error States -->
+<ng-template #loadingOrError>
+  @if (isLoading) {
+  <div>Loading...</div>
+  } @if (errorMessage) {
+  <div>{{ errorMessage }}</div>
+  }
+</ng-template>

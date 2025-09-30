@@ -1,0 +1,111 @@
+/* Layout */
+.about-grid {
+  display: grid;
+  gap: 40px;
+  margin-top: 30px;
+}
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Profile Card */
+.profile-card {
+  background: var(--bg-black-100);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.profile-card h3 {
+  margin: 15px 0 10px;
+  font-size: 22px;
+  color: var(--text-black-900);
+}
+.profile-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.profile-img:hover {
+  transform: scale(1.05);
+}
+
+/* Highlights */
+.highlights {
+  margin-top: 30px;
+}
+.highlights h4 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: var(--text-black-900);
+}
+.highlight-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.badge {
+  background: linear-gradient(45deg, var(--text-black-900), var(--text-black-700));
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+.badge:hover {
+  transform: translateY(-2px);
+}
+
+/* Timeline */
+.timeline-section h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: var(--text-black-900);
+}
+.timeline {
+  position: relative;
+  padding-left: 25px;
+  border-left: 2px solid #ddd;
+}
+.timeline-item {
+  margin-bottom: 25px;
+  position: relative;
+}
+.circle-dot {
+  position: absolute;
+  left: -8px;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(45deg,  var(--text-black-900), var(--text-black-700));
+}
+.timeline-content {
+  background: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+.timeline-content h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-black-900);
+}
+.timeline-content p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-black-700);
+}
+.timeline-content span {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+}
